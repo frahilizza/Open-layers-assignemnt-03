@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Environmental Monitoring Web GIS</title>
+
+  <!-- OpenLayers is bundled locally in /lib, so no CDN access is needed -->
+  <link rel="stylesheet" href="lib/ol.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="lib/ol.js"></script>
+</head>
+<body>
+
+  <header id="header">
+    <div class="brand">
+      <span class="brand-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+      </span>
+      <div>
+        <div class="brand-title">Environmental Monitoring Web GIS</div>
+        <div class="brand-sub">Islamabad &middot; live data from Open-Meteo</div>
+      </div>
+    </div>
+    <div id="status" class="status loading"><span class="status-dot"></span><span id="status-text">Loading weather data&hellip;</span></div>
+  </header>
+
+  <div id="map"></div>
+
+  <!-- Base map switcher -->
+  <div id="layers" class="glass">
+    <div class="panel-title">Base map</div>
+    <div id="layer-buttons"></div>
+  </div>
+
+  <!-- Legend -->
+  <div id="legend" class="glass">
+    <div class="panel-title">Temperature</div>
+    <div class="legend-bar">
+      <span style="background:#3b82f6"></span>
+      <span style="background:#22c55e"></span>
+      <span style="background:#f59e0b"></span>
+      <span style="background:#ef4444"></span>
+    </div>
+    <div class="legend-ticks"><span>&lt;15</span><span>15</span><span>25</span><span>35+</span></div>
+    <ul class="legend-list">
+      <li><i style="background:#3b82f6"></i>Cold<em>below 15 &deg;C</em></li>
+      <li><i style="background:#22c55e"></i>Mild<em>15 &ndash; 24.9 &deg;C</em></li>
+      <li><i style="background:#f59e0b"></i>Warm<em>25 &ndash; 34.9 &deg;C</em></li>
+      <li><i style="background:#ef4444"></i>Hot<em>35 &deg;C and above</em></li>
+    </ul>
+  </div>
+
+  <!-- Popup (positioned by OpenLayers) -->
+  <div id="popup" class="popup">
+    <button id="popup-close" aria-label="Close">&times;</button>
+    <div id="popup-content"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
